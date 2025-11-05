@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+
+@layer utilities {
+  /* Firefox */
+  .scrollbar-thin { scrollbar-width: thin; }
+  .scrollbar-none { scrollbar-width: none; }
+
+  /* WebKit-based browsers (Chrome, Edge, Safari) */
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+
+  /* Track colors */
+  .scrollbar-track-gray-800::-webkit-scrollbar-track { background-color: var(--color-gray-800); }
+  .scrollbar-track-transparent::-webkit-scrollbar-track { background-color: transparent; }
+
+
+  .scrollbar-thumb-emerald-500::-webkit-scrollbar-thumb {
+    background-color: var(--color-emerald-500);
+    border-radius: 9999px;
+  }
+  .scrollbar-thumb-gray-600::-webkit-scrollbar-thumb {
+    background-color: var(--color-gray-600);
+    border-radius: 9999px;
+  }
+}
+
+
+@font-face {
+  font-family: 'IRANSansX';
+  src: url('/fonts/IRANSansX-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IRANSansX';
+  src: url('/fonts/IRANSansX-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IRANSansX';
+  src: url('/fonts/IRANSansX-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IRANSansX';
+  src: url('/fonts/IRANSansX-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+
+  --font-sans: "IRANSansX", ui-sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --font-display: "IRANSansX", var(--font-sans);
+}
+
+
+@layer base {
+  body { font-family: var(--font-sans); }
+}
